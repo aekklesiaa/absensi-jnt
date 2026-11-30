@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Absensi J&amp;T Tubagus Angke</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Absensi">
+<meta name="theme-color" content="#C8001A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;max-width:100%;touch-action:pan-y;overscroll-behavior-x:none}
+html,body{margin:0;background:#F6F6F7;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A1A1A}
+button,input,textarea,select{font-family:inherit;font-size:15px}
+.app{max-width:480px;width:100%;overflow-x:hidden;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative}
+.scr{display:none;flex-direction:column;flex:1;padding-bottom:90px}
+.scr.on{display:flex}
+.hdr{padding:28px 22px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.h1{font-size:22px;font-weight:800;margin:0}
+.sub{font-size:14px;color:#5C5C66}
+.av{width:44px;height:44px;border-radius:22px;background:#C8001A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;border:none;font-size:16px}
+.pad{padding:0 22px;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border-radius:18px;padding:16px}
+.clock{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px}
+.big{font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.pill{display:flex;align-items:flex-start;gap:10px;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600}
+.ok{background:#E7F6EC;color:#0F6E32}.bad{background:#FDECEE;color:#9F0015}.info{background:#EEF2FF;color:#3730A3}.warn{background:#FFF7E6;color:#8A4B00}.mut{background:#F1F1F3;color:#52525B}
+.badge{border-radius:12px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.late{background:#FFF1DE;color:#9A4A00}
+.cta{width:210px;height:210px;border-radius:105px;border:10px solid #FBD5DA;background:#C8001A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 28px rgba(200,0,26,.28);margin:8px auto 0}
+.cta span{font-size:21px;font-weight:800}
+.cta.dark{background:#1A1A1A;border-color:#D4D4D8;box-shadow:none}
+.cta:disabled{background:#D4D4D8;border-color:#E4E4E7;color:#52525B;box-shadow:none}
+.btn{height:54px;border-radius:16px;border:none;background:#C8001A;color:#fff;font-size:16px;font-weight:700;width:100%}
+.btn.sec{background:#fff;color:#C8001A;border:1.5px solid #C8001A}
+.btn.blk{background:#1A1A1A}
+.btn.grn{background:#12853B}
+.btn:disabled{opacity:.5}
+.lnk{background:none;border:none;color:#5C5C66;font-weight:600;font-size:14px;padding:10px;text-decoration:underline}
+label.f{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700}
+.in{height:50px;border-radius:14px;border:1.5px solid #D4D4D8;background:#fff;padding:0 14px;width:100%;color:#1A1A1A}
+textarea.in{height:96px;padding:12px 14px;resize:none}
+.in.bigin{height:64px;font-size:28px;font-weight:800;border:2px solid #C8001A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #D4D4D8;background:#fff;font-weight:600;color:#1A1A1A}
+.chip.sel{border-color:#C8001A;background:#FDECEE;color:#C8001A;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.key{height:58px;border:none;border-radius:14px;background:#fff;font-size:22px;font-weight:600;color:#1A1A1A}
+.dots{display:flex;gap:14px;justify-content:center}
+.dot{width:16px;height:16px;border-radius:8px;border:2px solid #A1A1AA}
+.dot.f{background:#C8001A;border-color:#C8001A}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#fff;border-top:1px solid #E4E4E7;padding:6px 6px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:none;background:none;color:#5C5C66;font-size:12px;font-weight:600}
+.nav button.on{color:#C8001A;font-weight:700}
+.row{display:flex;align-items:center;gap:12px}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{background:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.sp{flex:1}
+.redhdr{background:#C8001A;color:#fff;padding:40px 24px 30px;border-radius:0 0 28px 28px;display:flex;flex-direction:column;gap:6px}
+.blkhdr{background:#1A1A1A;color:#fff;padding:30px 22px 18px;display:flex;justify-content:space-between;align-items:flex-end}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em}
+.cam{position:fixed;inset:0;background:#111113;color:#fff;z-index:20;display:none;flex-direction:column}
+.cam.on{display:flex}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camv{flex:1;margin:0 16px;border-radius:24px;overflow:hidden;background:#2A2A2E;position:relative;display:flex;align-items:center;justify-content:center}
+.shut{width:84px;height:84px;border-radius:42px;border:5px solid #fff;background:none;display:flex;align-items:center;justify-content:center;margin:22px auto}
+.shut i{width:62px;height:62px;border-radius:31px;background:#C8001A;display:block}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1A1A1A;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;display:none;max-width:90%;text-align:center}
+.load{position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-weight:700}
+.spin{width:40px;height:40px;border-radius:20px;border:4px solid #FBD5DA;border-top-color:#C8001A;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.prog{height:8px;border-radius:4px;background:#F1F1F3}.prog i{display:block;height:8px;border-radius:4px;background:#C8001A}
+.stat{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:22px}
+.muted{color:#5C5C66;font-size:13px}
+.thumb{width:64px;height:80px;border-radius:12px;object-fit:cover;background:#D4D4D8;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- LOGIN -->
+<section class="scr" id="s-login" style="padding-bottom:20px">
+  <div class="redhdr">
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+      <span class="kicker">J&amp;T TUBAGUS ANGKE</span></div>
+    <div style="font-size:28px;font-weight:800">Absensi Karyawan</div>
+    <div style="font-size:14px;opacity:.9">Pilih nama kamu, lalu masukkan kode pribadi.</div>
+  </div>
+  <div class="pad" style="padding-top:20px">
+    <div class="chips" id="names"><span class="muted">Memuat…</span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div class="muted" style="font-weight:600" id="pinlbl">Kode pribadi</div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="keys" id="keys"></div>
+    <div class="muted" style="text-align:center">HP ganti atau lupa bawa? Login di HP mana saja pakai kode kamu sendiri. Selfie tetap wajib.</div>
+  </div>
+</section>
+
+<!-- HOME KARYAWAN -->
+<section class="scr" id="s-home">
+  <div class="hdr"><div><p class="h1" id="h-nama">Halo</p><div class="sub" id="h-sub"></div></div><button class="av" id="h-av" onclick="menuAkun()" aria-label="Akun"></button></div>
+  <div class="pad">
+    <div class="card clock"><div class="muted" style="font-weight:600">Jam sekarang</div><div class="big" id="h-clock">--:--</div><div class="sub" id="h-batas"></div></div>
+    <div id="h-shift"></div>
+    <div class="pill mut" id="h-loc"><span>Mengecek lokasi…</span></div>
+    <button class="cta" id="h-cta" onclick="mulaiAbsen()"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="h-ctal">ABSEN MASUK</span></button>
+    <div class="muted" style="text-align:center" id="h-hint">Tap untuk ambil selfie</div>
+    <button class="lnk" onclick="go('koreksi')">Lupa / tidak bisa absen? Ajukan koreksi</button>
+  </div>
+</section>
+
+<!-- SUKSES -->
+<section class="scr" id="s-sukses" style="background:#fff">
+  <div class="pad" style="padding-top:60px;align-items:center;text-align:center;gap:14px">
+    <div style="width:104px;height:104px;border-radius:52px;background:#12853B;display:flex;align-items:center;justify-content:center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div style="font-size:24px;font-weight:800" id="ok-title"></div>
+    <div class="big" id="ok-jam"></div>
+    <div id="ok-badge"></div>
+    <div class="card" style="background:#F6F6F7;width:100%;display:flex;gap:14px;align-items:center;text-align:left"><img class="thumb" id="ok-img" alt="Selfie"><div style="display:flex;flex-direction:column;gap:4px;font-size:14px"><b id="ok-nama"></b><span class="muted" id="ok-tgl"></span><span class="muted" id="ok-lok"></span></div></div>
+    <button class="btn blk" style="margin-top:20px" onclick="go('home')">Kembali ke beranda</button>
+  </div>
+</section>
+
+<!-- RIWAYAT -->
+<section class="scr" id="s-riwayat">
+  <div class="hdr"><p class="h1">Riwayat Absen</p><select class="in" style="width:auto;height:40px;border-radius:20px" id="rw-bln" onchange="loadRiwayat()"><option value="0">Bulan ini</option><option value="-1">Bulan lalu</option></select></div>
+  <div class="pad">
+    <div class="grid3"><div class="stat"><b id="rw-m">-</b><span class="muted">Hari masuk</span></div><div class="stat"><b id="rw-t" style="color:#B45309">-</b><span class="muted">Telat</span></div><div class="stat"><b id="rw-i">-</b><span class="muted">Izin</span></div></div>
+    <div class="list" id="rw-list"></div>
+  </div>
+</section>
+
+<!-- IZIN -->
+<section class="scr" id="s-izin">
+  <div class="hdr"><div><p class="h1">Ajukan Izin</p><div class="sub">Isi sebelum jam masuk kalau bisa</div></div></div>
+  <div class="pad">
+    <div class="f" style="font-weight:700;font-size:14px">Jenis izin</div>
+    <div class="grid3" id="iz-jenis"><button class="chip sel" data-v="Sakit">Sakit</button><button class="chip" data-v="Izin">Izin</button><button class="chip" data-v="Setengah hari">½ hari</button></div>
+    <div class="grid2"><label class="f">Dari tanggal<input type="date" class="in" id="iz-dari"></label><label class="f" id="iz-sampai-l">Sampai<input type="date" class="in" id="iz-sampai"></label></div>
+    <label class="f">Keterangan<textarea class="in" id="iz-ket" placeholder="Contoh: demam, mau ke klinik"></textarea></label>
+    <label class="f">Foto surat dokter <span class="muted" style="font-weight:500">(opsional)</span><input type="file" accept="image/*" class="in" style="padding-top:12px" id="iz-foto"></label>
+    <button class="btn" onclick="kirimIzin()">Kirim ke owner</button>
+    <div class="list" id="iz-list"></div>
+  </div>
+</section>
+
+<!-- KOREKSI -->
+<section class="scr" id="s-koreksi">
+  <div class="hdr"><div class="row"><button class="av" style="background:#fff;color:#1A1A1A" onclick="back()" aria-label="Kembali">‹</button><p class="h1">Ajukan Koreksi Absen</p></div></div>
+  <div class="pad">
+    <div style="font-size:14px;font-weight:700">Yang mau dikoreksi</div>
+    <div class="grid2" id="kr-jenis"><button class="chip sel" data-v="Masuk">Absen masuk</button><button class="chip" data-v="Pulang">Absen pulang</button></div>
+    <div class="grid2"><label class="f">Tanggal<input type="date" class="in" id="kr-tgl"></label><label class="f">Jam sebenarnya<input type="time" class="in" id="kr-jam"></label></div>
+    <label class="f">Alasan<textarea class="in" id="kr-alasan" placeholder="Contoh: GPS HP error, padahal sudah di gudang"></textarea></label>
+    <div style="font-size:14px;font-weight:700">Selfie sekarang (wajib)</div>
+    <button class="card" style="border:1.5px dashed #A1A1AA;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;min-height:90px" onclick="selfieKoreksi()"><img id="kr-img" class="thumb" style="display:none" alt="Selfie"><span id="kr-imgl">Ambil selfie</span></button>
+    <div class="pill warn">Koreksi baru dihitung setelah disetujui owner.</div>
+    <button class="btn" onclick="kirimKoreksi()">Kirim pengajuan</button>
+  </div>
+</section>
+
+<!-- PP CASH (admin) -->
+<section class="scr" id="s-pp">
+  <div class="hdr"><div><p class="h1">Catat PP Cash</p><div class="sub">Transfer + cash setoran harian</div></div></div>
+  <div class="pad">
+    <label class="f">Tanggal<input type="date" class="in" id="pp-tgl" onchange="ppIsiDariList()"></label>
+    <div class="grid2"><label class="f">Total transfer<input inputmode="numeric" class="in" id="pp-tf" oninput="rupiahIn(this);ppHitung()"></label><label class="f">Total cash<input inputmode="numeric" class="in" id="pp-cash" oninput="rupiahIn(this);ppHitung()"></label></div>
+    <label class="f">Tagihan J&amp;T Pusat <span class="muted" style="font-weight:500">Boleh diisi nanti kalau tagihan belum keluar</span><input inputmode="numeric" class="in" id="pp-tag" oninput="rupiahIn(this);ppHitung()"></label>
+    <div class="card" style="background:#1A1A1A;color:#fff;display:flex;flex-direction:column;gap:8px">
+      <div class="row"><span style="color:#D4D4D8;font-weight:600;font-size:14px" class="sp">Total setoran</span><b style="font-size:20px" id="pp-total">Rp0</b></div>
+      <div class="row"><span style="color:#D4D4D8;font-weight:600;font-size:14px" class="sp" id="pp-sel">Selisih: -</span><span id="pp-st"></span></div>
+    </div>
+    <button class="btn" onclick="simpanPP()">Simpan PP Cash</button>
+    <div style="font-size:13px;font-weight:700;color:#5C5C66">Riwayat (tap untuk edit / isi tagihan)</div>
+    <div class="list" id="pp-list"></div>
+  </div>
+</section>
+
+<!-- MASTER HOME -->
+<section class="scr" id="s-m-home">
+  <div class="blkhdr"><div><div class="kicker" style="color:#F2A3AD">MASTER · OWNER</div><div style="font-size:22px;font-weight:800" id="mh-tgl"></div><div style="font-size:14px;color:#D4D4D8" id="mh-sub"></div></div><button class="av" onclick="menuAkun()" aria-label="Akun">O</button></div>
+  <div class="pad" style="padding-top:16px">
+    <button class="btn" id="mh-pend" style="display:none;text-align:left;padding:0 16px" onclick="go('m-peng')"></button>
+    <div class="card" style="padding:6px 14px" id="mh-staff"></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px" id="mh-paket"></div>
+    <button class="card" style="border:none;text-align:left;display:flex;align-items:center;gap:10px" onclick="go('m-pp')" id="mh-pp"></button>
+    <div class="grid2"><button class="btn sec" onclick="go('m-manual')">Absen manual</button><a class="btn blk" id="mh-sheet" target="_blank" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Buka Sheets gaji</a></div>
+    <a class="lnk" id="mh-data" target="_blank" style="text-align:center">Buka data app (akun, log, PP Cash)</a>
+  </div>
+</section>
+
+<!-- MASTER PAKET -->
+<section class="scr" id="s-m-paket">
+  <div class="hdr"><p class="h1">Input Total Paket</p></div>
+  <div class="pad">
+    <label class="f">Tanggal<input type="date" class="in" id="pk-tgl"></label>
+    <label class="f">Total paket hari itu<input inputmode="numeric" class="in bigin" id="pk-total" oninput="rupiahIn(this,true);pkHitung()"></label>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;font-size:14px" id="pk-calc"></div>
+    <button class="btn" onclick="simpanPaket()">Simpan ke Sheets</button>
+    <div style="font-size:14px;font-weight:700">Sudah diinput</div>
+    <div class="list" id="pk-list"></div>
+  </div>
+</section>
+
+<!-- MASTER PENGAJUAN -->
+<section class="scr" id="s-m-peng">
+  <div class="hdr"><p class="h1">Persetujuan</p></div>
+  <div class="pad"><div class="list" id="pg-list" style="gap:14px"></div></div>
+</section>
+
+<!-- MASTER PP -->
+<section class="scr" id="s-m-pp">
+  <div class="hdr"><p class="h1">PP Cash harian</p></div>
+  <div class="pad"><div class="grid2"><div class="stat"><span class="muted">Total setoran (31 hari)</span><b style="font-size:18px" id="mp-tot"></b></div><div class="stat"><span class="muted">Total selisih</span><b style="font-size:18px" id="mp-sel"></b></div></div><div class="list" id="mp-list"></div></div>
+</section>
+
+<!-- MASTER MANUAL -->
+<section class="scr" id="s-m-manual">
+  <div class="hdr"><div class="row"><button class="av" style="background:#fff;color:#1A1A1A" onclick="back()" aria-label="Kembali">‹</button><p class="h1">Absen Manual</p></div></div>
+  <div class="pad">
+    <label class="f">Nama<select class="in" id="mm-nama"></select></label>
+    <label class="f">Tanggal shift<input type="date" class="in" id="mm-tgl"></label>
+    <div class="grid2"><label class="f">Jam masuk<input type="time" class="in" id="mm-in"></label><label class="f">Jam pulang<input type="time" class="in" id="mm-out"></label></div>
+    <label class="f">Keterangan<input class="in" id="mm-ket" placeholder="Contoh: HP rusak, lapor ke owner"></label>
+    <div class="muted">Kosongkan jam yang tidak mau diubah. Untuk izin ½ hari, tulis keterangan diawali "IZIN setengah hari".</div>
+    <button class="btn" onclick="simpanManual()">Simpan ke Sheets</button>
+  </div>
+</section>
+
+<nav class="nav" id="nav" style="display:none"></nav>
+</div>
+
+<!-- CAMERA -->
+<div class="cam" id="cam">
+  <div class="row" style="padding:28px 18px 14px"><button class="av" style="background:rgba(255,255,255,.12)" onclick="tutupKamera()" aria-label="Batal">✕</button><div><div style="font-size:18px;font-weight:800" id="cam-t">Selfie</div><div style="font-size:13px;color:#C4C4CC">Pastikan wajah kelihatan jelas</div></div></div>
+  <div class="camv"><video id="cam-v" autoplay playsinline muted></video>
+    <div id="cam-fb" style="display:none;flex-direction:column;align-items:center;gap:10px;padding:30px;text-align:center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Tap tombol merah di bawah</b><span style="font-size:13px;color:#C4C4CC">Kamera depan akan terbuka. Ambil selfie lalu tekan OK / centang.</span></div>
+    <div style="position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between"><span class="badge" style="background:rgba(0,0,0,.55);color:#fff" id="cam-jam"></span><span class="badge" id="cam-loc"></span></div>
+    <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px">Kamera depan · foto galeri tidak bisa dipakai</div></div>
+  <button class="shut" onclick="jepret()" aria-label="Ambil foto"><i></i></button>
+  <input type="file" accept="image/*" capture="user" id="cam-file" style="display:none">
+</div>
+<div class="load" id="load"><div class="spin"></div><div id="load-t">Menyimpan…</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var S={token:localStorage.getItem('jnt_tok')||'',st:null,pos:null,stack:[],pin:'',nama:'',peran:'',srvOff:0,izJenis:'Sakit',krJenis:'Masuk',krFoto:null,camCb:null,stream:null,ppList:[],pkTabel:null};
+var IC={absen:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',riw:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',izin:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>',pp:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',home:'<path d="M3 11l9-7 9 7v9H3z"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rp(n){return (n<0?'-':'')+'Rp'+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function num(s){var d=String(s||'').replace(/[^\d]/g,'');return d===''?'':+d}
+function rupiahIn(el,plain){var n=num(el.value);el.value=n===''?'':(plain?'':'Rp ')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function toast(t,ms){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},ms||3200)}
+function loading(on,t){$('load').style.display=on?'flex':'none';if(t)$('load-t').textContent=t}
+var API_URL='https://script.google.com/macros/s/AKfycbw5ldxD_BLTFswZNS7dzI7RWwI4EMXzX35L3LpDTZl9hjTC5rSV6-cz0Cv8pnblNA/exec';
+function api(fn){var args=[].slice.call(arguments,1);return fetch(API_URL,{method:'POST',body:JSON.stringify({fn:fn,args:args}),headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow'}).then(function(r){return r.json()},function(){throw new Error('Koneksi gagal. Cek internet lalu coba lagi.')}).then(function(j){if(j.ok)return j.data;var m=String(j.error||'Terjadi kesalahan');if(m.indexOf('SESI_HABIS')>=0){logout(true);throw new Error('Sesi habis, silakan login lagi.')}throw new Error(m.replace(/^Error:\s*/,''))})}
+function ymd(d){d=d||new Date(Date.now()+S.srvOff);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function svg(p,s,c){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+
+/* ---------- NAV ---------- */
+function go(name,noPush){
+  var cur=document.querySelector('.scr.on');
+  if(cur&&!noPush)S.stack.push(cur.id.slice(2));
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on')});
+  $('s-'+name).classList.add('on');window.scrollTo(0,0);
+  renderNav(name);
+  var f={home:loadHome,riwayat:loadRiwayat,izin:loadIzin,koreksi:initKoreksi,pp:loadPP,'m-home':loadMaster,'m-paket':loadPaket,'m-peng':loadPeng,'m-pp':loadMPP,'m-manual':initManual}[name];
+  if(f)f();
+}
+function back(){var p=S.stack.pop();go(p||(S.peran==='MASTER'?'m-home':'home'),true)}
+function renderNav(cur){
+  var n=$('nav');
+  if(cur==='login'||cur==='sukses'){n.style.display='none';return}
+  var items=S.peran==='MASTER'?[['m-home','Hari ini','home'],['m-paket','Paket','box'],['m-peng','Persetujuan','ok'],['m-pp','PP Cash','pp']]
+    :[['home','Absen','absen']].concat(S.peran==='ADMIN'?[['pp','PP Cash','pp']]:[]).concat([['riwayat','Riwayat','riw'],['izin','Izin','izin']]);
+  n.innerHTML=items.map(function(i){return '<button class="'+(i[0]===cur?'on':'')+'" onclick="S.stack=[];go(\''+i[0]+'\',true)">'+svg(IC[i[2]])+i[1]+'</button>'}).join('');
+  n.style.display='flex';
+}
+
+/* ---------- LOGIN ---------- */
+function initLogin(){
+  go('login',true);
+  api('apiNames').then(function(list){
+    $('names').innerHTML=list.map(function(a){return '<button class="chip" data-n="'+esc(a.nama)+'" data-p="'+a.peran+'">'+esc(a.nama)+'</button>'}).join('');
+    $('names').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){$('names').querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S.nama=b.dataset.n;S.pinLen=b.dataset.p==='MASTER'?6:4;S.pin='';drawDots()}});
+  }).catch(function(e){toast(e.message)});
+  var k=['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  $('keys').innerHTML=k.map(function(x){return x===''?'<div></div>':'<button class="key" data-k="'+x+'" aria-label="'+(x==='⌫'?'Hapus':x)+'">'+x+'</button>'}).join('');
+  $('keys').querySelectorAll('.key').forEach(function(b){b.onclick=function(){pinKey(b.dataset.k)}});
+  S.pinLen=4;drawDots();
+}
+function drawDots(){var h='';for(var i=0;i<S.pinLen;i++)h+='<div class="dot'+(i<S.pin.length?' f':'')+'"></div>';$('dots').innerHTML=h;$('pinlbl').textContent='Kode pribadi ('+S.pinLen+' angka)'}
+function pinKey(k){
+  if(!S.nama){toast('Pilih nama dulu');return}
+  if(k==='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<S.pinLen)S.pin+=k;
+  drawDots();
+  if(S.pin.length===S.pinLen){loading(true,'Masuk…');api('apiLogin',S.nama,S.pin).then(function(r){localStorage.setItem('jnt_tok',r.token);S.token=r.token;S.pin='';loading(false);boot()}).catch(function(e){loading(false);S.pin='';drawDots();toast(e.message)})}
+}
+function logout(silent){if(S.token)api('apiLogout',S.token).catch(function(){});localStorage.removeItem('jnt_tok');S.token='';S.peran='';S.stack=[];if(!silent)toast('Kamu sudah keluar');initLogin()}
+function menuAkun(){if(confirm('Keluar dari akun '+(S.st?S.st.nama:'')+'?'))logout()}
+
+/* ---------- BOOT ---------- */
+function boot(){
+  if(!S.token){initLogin();return}
+  loading(true,'Memuat…');
+  api('apiState',S.token).then(function(st){
+    loading(false);S.st=st;S.peran=st.peran;syncClock(st.jam);
+    go(st.peran==='MASTER'?'m-home':'home',true);
+  }).catch(function(e){loading(false);if(S.token)toast(e.message)});
+}
+function syncClock(hm){var p=hm.split(':'),d=new Date();var srv=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1],d.getSeconds());var off=srv-d;if(off>12*3600e3)off-=864e5;if(off<-12*3600e3)off+=864e5;S.srvOff=Math.abs(off)<90e3?0:off}
+function jamNow(){var d=new Date(Date.now()+S.srvOff);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+setInterval(function(){if($('h-clock'))$('h-clock').textContent=jamNow();if($('cam-jam'))$('cam-jam').textContent=jamNow()+' WIB'},1000);
+
+/* ---------- LOKASI ---------- */
+function getPos(){return new Promise(function(res){if(!navigator.geolocation){res(null);return}navigator.geolocation.getCurrentPosition(function(p){S.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)};res(S.pos)},function(){res(null)},{enableHighAccuracy:true,timeout:15000,maximumAge:10000})})}
+function jarak(p){if(!p||!S.st)return null;var R=6371000,r=Math.PI/180,a=(p.lat-S.st.lat)*r,b=(p.lng-S.st.lng)*r;var x=Math.sin(a/2)*Math.sin(a/2)+Math.cos(S.st.lat*r)*Math.cos(p.lat*r)*Math.sin(b/2)*Math.sin(b/2);return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)))}
+function fmtJarak(m){return m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':m+' m'}
+
+/* ---------- HOME KARYAWAN ---------- */
+function loadHome(){
+  api('apiState',S.token).then(function(st){S.st=st;S.peran=st.peran;syncClock(st.jam);renderHome();cekLokasi()}).catch(function(e){toast(e.message)});
+  if(S.st)renderHome();
+}
+function renderHome(){
+  var st=S.st;
+  $('h-nama').textContent='Halo, '+st.nama;$('h-sub').textContent=st.jabatan+' · '+st.tanggal;$('h-av').textContent=st.nama.charAt(0);
+  $('h-clock').textContent=jamNow();
+  var cta=$('h-cta');cta.disabled=false;cta.classList.remove('dark');
+  if(st.mode==='PULANG'){
+    $('h-batas').innerHTML='Shift tanggal <b style="color:#1A1A1A">'+esc(st.shift.tanggal)+'</b>';
+    $('h-shift').innerHTML='<div class="card row"><div class="sp"><div class="muted" style="font-weight:600">Absen masuk</div><div style="font-size:18px;font-weight:800">'+esc(st.shift.masuk)+'</div></div>'+(st.shift.telat>0?'<span class="badge late">Telat '+st.shift.telat+' mnt</span>':'<span class="badge ok">Tepat waktu</span>')+'</div>';
+    $('h-ctal').textContent='ABSEN PULANG';cta.classList.add('dark');
+    $('h-hint').textContent=st.pulangBebas?'Absen pulang boleh di mana saja. Lokasi tetap dicatat.':'Absen pulang di area gudang';
+  }else if(st.mode==='SELESAI'){
+    $('h-batas').textContent='Absen hari ini sudah lengkap';
+    $('h-shift').innerHTML='<div class="card row"><div class="sp"><div class="muted" style="font-weight:600">Masuk · Pulang</div><div style="font-size:18px;font-weight:800">'+esc(st.shift.masuk)+' · '+esc(st.shift.pulang)+'</div></div><span class="badge ok">Selesai</span></div>';
+    $('h-ctal').textContent='SELESAI';cta.disabled=true;$('h-hint').textContent='Sampai jumpa besok!';
+  }else{
+    $('h-batas').innerHTML='Masuk '+esc(st.jamMasuk)+' · batas telat <b style="color:#1A1A1A">'+esc(st.batas)+'</b>';
+    $('h-shift').innerHTML='';$('h-ctal').textContent='ABSEN MASUK';$('h-hint').textContent='Tap untuk ambil selfie';
+  }
+}
+function wajibArea(){return S.st.mode!=='PULANG'||!S.st.pulangBebas}
+function cekLokasi(){
+  var el=$('h-loc');el.className='pill mut';el.innerHTML='<span>Mengecek lokasi…</span>';
+  return getPos().then(function(p){
+    if(!$('s-home').classList.contains('on'))return p;
+    if(!p){el.className='pill bad';el.innerHTML='<span>Lokasi tidak terbaca. Nyalakan GPS & izinkan lokasi, lalu <u onclick="cekLokasi()">cek lagi</u>.</span>';return p}
+    var j=jarak(p),inA=j<=S.st.radius;
+    if(inA){el.className='pill ok';el.innerHTML='<span>Di area gudang · '+fmtJarak(j)+' dari titik absen</span>'}
+    else if(!wajibArea()){el.className='pill info';el.innerHTML='<span>Di luar gudang ('+fmtJarak(j)+'). Absen pulang tetap bisa.</span>'}
+    else{el.className='pill bad';el.innerHTML='<span>Kamu di luar area gudang ('+fmtJarak(j)+'). Absen '+(S.st.mode==='PULANG'?'pulang':'masuk')+' hanya bisa di gudang Tubagus Angke. <u onclick="cekLokasi()">Cek lagi</u></span>'}
+    if(S.st.mode!=='SELESAI')$('h-cta').disabled=wajibArea()&&!inA;
+    return p;
+  });
+}
+function mulaiAbsen(){
+  var jenis=S.st.mode==='PULANG'?'PULANG':'MASUK';
+  bukaKamera('Selfie Absen '+(jenis==='MASUK'?'Masuk':'Pulang'),function(foto){
+    loading(true,'Mengirim absen…');
+    getPos().then(function(p){
+      return api('apiAbsen',S.token,jenis,p?p.lat:null,p?p.lng:null,p?p.acc:null,foto,navigator.userAgent);
+    }).then(function(r){
+      loading(false);
+      $('ok-title').textContent='Absen '+(jenis==='MASUK'?'masuk':'pulang')+' tercatat';$('ok-jam').textContent=r.jam;
+      $('ok-badge').innerHTML=jenis==='MASUK'?(r.telat>0?'<span class="badge late" style="font-size:14px">Telat '+r.telat+' menit</span>':'<span class="badge ok" style="font-size:14px">Tepat waktu</span>'):'<span class="badge ok" style="font-size:14px">Hati-hati di jalan</span>';
+      $('ok-img').src=foto;$('ok-nama').textContent=S.st.nama+' · '+S.st.jabatan;$('ok-tgl').textContent='Shift '+r.tanggal;
+      $('ok-lok').textContent=r.jarak==null?'Lokasi tidak terbaca':(r.jarak<=S.st.radius?'Gudang Tubagus Angke · ':'Di luar gudang · ')+fmtJarak(r.jarak);
+      S.stack=[];go('sukses',true);
+    }).catch(function(e){loading(false);var m=e.message;if(m.indexOf('LUAR_AREA')===0)m='Kamu di luar area gudang ('+fmtJarak(+m.split(':')[1])+'). Kalau GPS error, pakai "Ajukan koreksi".';toast(m,5000);loadHome()});
+  });
+}
+
+/* ---------- KAMERA ---------- */
+function bukaKamera(judul,cb){
+  S.camCb=cb;$('cam-t').textContent=judul;$('cam-jam').textContent=jamNow()+' WIB';
+  var p=S.pos,j=jarak(p),lb=$('cam-loc');
+  if(j==null){lb.textContent='Lokasi ?';lb.style.background='#9F0015'}else{lb.textContent=(j<=S.st.radius?'Lokasi OK · ':'Luar area · ')+fmtJarak(j);lb.style.background=j<=S.st.radius?'#0F6E32':'#9A4A00'}
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720}},audio:false}).then(function(s){S.stream=s;$('cam-v').srcObject=s;$('cam').classList.add('on')}).catch(function(){kameraFallback()});
+  }else kameraFallback();
+}
+function kameraFallback(){
+  S.fallback=true;$('cam-v').style.display='none';$('cam-fb').style.display='flex';$('cam').classList.add('on');
+  var f=$('cam-file');f.value='';
+  f.onchange=function(){if(!f.files[0])return;kecilkan(f.files[0]).then(function(d){tutupKamera();var cb=S.camCb;S.camCb=null;cb&&cb(d)})};
+}
+function tutupKamera(){S.fallback=false;$('cam-v').style.display='';$('cam-fb').style.display='none';if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}$('cam').classList.remove('on')}
+function jepret(){
+  if(S.fallback){$('cam-file').click();return}
+  var v=$('cam-v');if(!v.videoWidth){toast('Kamera belum siap');return}
+  var sc=Math.min(1,640/v.videoWidth),c=document.createElement('canvas');c.width=v.videoWidth*sc;c.height=v.videoHeight*sc;
+  var x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(v,0,0,c.width,c.height);
+  var d=c.toDataURL('image/jpeg',.72);tutupKamera();var cb=S.camCb;S.camCb=null;cb&&cb(d);
+}
+function kecilkan(file){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var sc=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+
+/* ---------- RIWAYAT ---------- */
+function loadRiwayat(){
+  $('rw-list').innerHTML='<div class="muted">Memuat…</div>';
+  api('apiRiwayat',S.token,+$('rw-bln').value).then(function(r){
+    $('rw-m').textContent=r.masuk;$('rw-t').textContent=r.telat+'x';$('rw-i').textContent=r.izin;
+    $('rw-list').innerHTML=r.rows.length?r.rows.map(function(x){var k=x.status.indexOf('Telat')===0?'late':x.status==='Tepat waktu'?'ok':x.status==='Cek'?'bad':'mut';
+      return '<div class="li"><div style="width:40px;text-align:center"><div style="font-size:18px;font-weight:800">'+x.tgl+'</div><div class="muted" style="font-weight:600">'+x.hari+'</div></div><div class="sp" style="font-size:14px"><span class="muted">Masuk</span> <b>'+x.masuk+'</b> · <span class="muted">Pulang</span> <b>'+x.pulang+'</b></div><span class="badge '+k+'">'+esc(x.status)+'</span></div>'}).join(''):'<div class="muted">Belum ada absen di '+esc(r.bulan)+'.</div>';
+  }).catch(function(e){$('rw-list').innerHTML='';toast(e.message)});
+}
+
+/* ---------- IZIN ---------- */
+function chipGroup(id,key){$(id).querySelectorAll('.chip').forEach(function(b){b.onclick=function(){$(id).querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S[key]=b.dataset.v;if(key==='izJenis')$('iz-sampai-l').style.display=S.izJenis==='Setengah hari'?'none':''}})}
+function loadIzin(){
+  if(!$('iz-dari').value){$('iz-dari').value=ymd();$('iz-sampai').value=ymd()}
+  api('apiPengajuanSaya',S.token).then(function(l){
+    $('iz-list').innerHTML=l.length?'<div style="font-size:13px;font-weight:700;color:#5C5C66">Pengajuan terakhir</div>'+l.map(function(p){var k=p.status==='DISETUJUI'?'ok':p.status==='DITOLAK'?'bad':'mut';return '<div class="li"><div class="sp" style="font-size:14px"><b>'+esc(p.tipe==='IZIN'?'Izin '+p.jenis.toLowerCase():'Koreksi '+p.jenis.toLowerCase())+'</b><div class="muted">'+esc(p.tanggal)+(p.jam?' · '+esc(p.jam):'')+'</div></div><span class="badge '+k+'">'+esc(p.status)+'</span></div>'}).join(''):'';
+  }).catch(function(){});
+}
+function kirimIzin(){
+  var f=$('iz-foto').files[0];loading(true,'Mengirim…');
+  (f?kecilkan(f):Promise.resolve(null)).then(function(foto){return api('apiIzin',S.token,S.izJenis,$('iz-dari').value,$('iz-sampai').value,$('iz-ket').value,foto)})
+  .then(function(){loading(false);$('iz-ket').value='';$('iz-foto').value='';toast('Izin terkirim ke owner');loadIzin()}).catch(function(e){loading(false);toast(e.message)});
+}
+
+/* ---------- KOREKSI ---------- */
+function initKoreksi(){if(!$('kr-tgl').value)$('kr-tgl').value=ymd();getPos()}
+function selfieKoreksi(){bukaKamera('Selfie Koreksi',function(d){S.krFoto=d;$('kr-img').src=d;$('kr-img').style.display='block';$('kr-imgl').textContent='Ganti selfie'})}
+function kirimKoreksi(){
+  loading(true,'Mengirim…');var p=S.pos;
+  api('apiKoreksi',S.token,S.krJenis,$('kr-tgl').value,$('kr-jam').value,$('kr-alasan').value,p?p.lat:null,p?p.lng:null,S.krFoto)
+  .then(function(){loading(false);S.krFoto=null;$('kr-img').style.display='none';$('kr-imgl').textContent='Ambil selfie';$('kr-alasan').value='';$('kr-jam').value='';toast('Koreksi terkirim. Tunggu persetujuan owner.');back()})
+  .catch(function(e){loading(false);toast(e.message)});
+}
+
+/* ---------- PP CASH (admin) ---------- */
+function loadPP(){
+  if(!$('pp-tgl').value)$('pp-tgl').value=ymd();
+  api('apiPPCashList',S.token,14).then(function(l){S.ppList=l;
+    $('pp-list').innerHTML=l.length?l.map(function(x){var k=x.status==='COCOK'?'ok':x.status==='MENUNGGU TAGIHAN'?'mut':'bad';return '<button class="li" style="border:none;text-align:left;width:100%" onclick="ppEdit(\''+x.ymd+'\')"><div class="sp" style="font-size:14px"><b>'+esc(x.tgl)+'</b><div class="muted">Setoran '+rp(x.total)+(x.tagihan!=null?' · tagihan '+rp(x.tagihan):'')+'</div></div><span class="badge '+k+'">'+(x.status==='MENUNGGU TAGIHAN'?'Isi tagihan':esc(x.status))+'</span></button>'}).join(''):'<div class="muted">Belum ada data.</div>';
+    ppIsiDariList();
+  }).catch(function(e){toast(e.message)});
+}
+function ppEdit(d){$('pp-tgl').value=d;ppIsiDariList();window.scrollTo(0,0)}
+function ppIsiDariList(){
+  var x=S.ppList.filter(function(r){return r.ymd===$('pp-tgl').value})[0];
+  function set(id,v){$(id).value=v==null||v===''?'':v;rupiahIn($(id))}
+  if(x){set('pp-tf',x.transfer);set('pp-cash',x.cash);set('pp-tag',x.tagihan)}else{set('pp-tf','');set('pp-cash','');set('pp-tag','')}
+  ppHitung();
+}
+function ppHitung(){
+  var t=(num($('pp-tf').value)||0)+(num($('pp-cash').value)||0),g=num($('pp-tag').value);
+  $('pp-total').textContent=rp(t);
+  if(g===''){$('pp-sel').textContent='Selisih: tunggu tagihan pusat';$('pp-st').innerHTML=''}
+  else{var s=t-g;$('pp-sel').textContent='Selisih '+rp(s);$('pp-st').innerHTML='<span class="badge" style="background:'+(s===0?'#12853B':'#C8001A')+';color:#fff">'+(s===0?'COCOK':s<0?'KURANG SETOR':'LEBIH SETOR')+'</span>'}
+}
+function simpanPP(){
+  loading(true,'Menyimpan…');
+  api('apiPPCashSave',S.token,$('pp-tgl').value,num($('pp-tf').value),num($('pp-cash').value),num($('pp-tag').value)).then(function(){loading(false);toast('PP Cash tersimpan');loadPP()}).catch(function(e){loading(false);toast(e.message)});
+}
+
+/* ---------- MASTER ---------- */
+function loadMaster(){
+  api('apiMasterToday',S.token).then(function(m){
+    $('mh-tgl').textContent='Hari ini, '+m.tanggal;$('mh-sub').textContent='Hadir '+m.hadir+' dari '+m.total+' · jam '+m.jam;
+    var pb=$('mh-pend');if(m.pending){pb.style.display='flex';pb.style.alignItems='center';pb.innerHTML='<span class="sp">'+m.pending+' pengajuan perlu persetujuan</span>›'}else pb.style.display='none';
+    $('mh-staff').innerHTML=m.staff.map(function(s,i){var k={ok:'ok',late:'late',off:'mut',no:'bad'}[s.kind];return '<div class="row" style="padding:10px 0;'+(i<m.staff.length-1?'border-bottom:1px solid #F1F1F3':'')+'"><div class="av" style="width:36px;height:36px;background:#F1F1F3;color:#1A1A1A;font-size:14px">'+esc(s.nama.charAt(0))+'</div><div class="sp"><div style="font-weight:700">'+esc(s.nama)+'</div><div class="muted">'+esc(s.jabatan)+' · '+esc(s.info)+'</div></div><span class="badge '+k+'">'+esc(s.status)+'</span></div>'}).join('');
+    var pct=m.paket?Math.round(m.paket/m.target*100):0;
+    $('mh-paket').innerHTML='<div class="row muted" style="font-weight:600"><span class="sp">Paket kemarin ('+esc(m.paketTgl)+')</span><span>Target '+m.target.toLocaleString('id-ID')+'</span></div>'+(m.paket!=null?'<div style="font-size:22px;font-weight:800">'+m.paket.toLocaleString('id-ID')+' <span class="muted">· '+pct+'%</span></div><div class="prog"><i style="width:'+Math.min(100,pct)+'%"></i></div>':'<div style="font-weight:700">Belum diinput · <u onclick="go(\'m-paket\')">input sekarang</u></div>');
+    $('mh-pp').innerHTML='<div class="sp"><div class="muted" style="font-weight:600">PP Cash kemarin ('+esc(m.ppTgl)+')</div><div style="font-weight:700">'+(m.pp?rp(m.pp.total)+(m.pp.selisih!=null?' · selisih '+rp(m.pp.selisih):''):'Belum dicatat Selviana')+'</div></div>'+(m.pp?'<span class="badge '+(m.pp.status==='COCOK'?'ok':m.pp.status==='MENUNGGU TAGIHAN'?'mut':'bad')+'">'+esc(m.pp.status)+'</span>':'');
+    $('mh-sheet').href=m.gajiUrl;$('mh-data').href=m.dataUrl;
+  }).catch(function(e){toast(e.message)});
+}
+function loadPaket(){
+  if(!$('pk-tgl').value){var d=new Date(Date.now()+S.srvOff);d.setDate(d.getDate()-1);$('pk-tgl').value=ymd(d)}
+  api('apiPaketList',S.token).then(function(r){S.pkTabel=r;pkHitung();
+    $('pk-list').innerHTML=r.rows.length?r.rows.map(function(x){return '<div class="li" style="font-size:14px"><span class="muted sp">'+esc(x.tgl)+'</span><span><b>'+x.total.toLocaleString('id-ID')+'</b> · lembur '+x.lembur+' jam</span></div>'}).join(''):'<div class="muted">Belum ada.</div>';
+  }).catch(function(e){toast(e.message)});
+}
+function pkHitung(){
+  var t=num($('pk-total').value),r=S.pkTabel;if(!r){$('pk-calc').innerHTML='';return}
+  if(t===''){$('pk-calc').innerHTML='<span class="muted">Ketik total paket untuk lihat lembur kurir.</span>';return}
+  var po=Math.round(t/r.bagi),j=0;r.tabel.forEach(function(x){if(po>=x[0])j=x[1]});
+  $('pk-calc').innerHTML='<div class="row"><span class="muted sp">Dibagi '+r.bagi+' orang</span><b>'+po.toLocaleString('id-ID')+' / orang</b></div><div class="row"><span class="muted sp">Lembur tiap kurir yang masuk</span><b style="color:#C8001A">'+j+' jam</b></div><div class="row"><span class="muted sp">Target '+r.target.toLocaleString('id-ID')+'</span><b>'+Math.round(t/r.target*100)+'%</b></div>';
+}
+function simpanPaket(){
+  var t=num($('pk-total').value);if(t===''){toast('Isi total paket');return}
+  loading(true,'Menyimpan…');api('apiPaketSave',S.token,$('pk-tgl').value,t).then(function(){loading(false);toast('Total paket tersimpan');$('pk-total').value='';loadPaket()}).catch(function(e){loading(false);toast(e.message)});
+}
+function loadPeng(){
+  $('pg-list').innerHTML='<div class="muted">Memuat…</div>';
+  api('apiPengajuanList',S.token).then(function(l){
+    $('pg-list').innerHTML=l.length?l.map(function(p){
+      var izin=p.tipe==='IZIN',tgl=izin&&p.sampai!==p.tanggal?p.tanggalLabel+' s/d '+p.sampaiLabel:p.tanggalLabel;
+      var dampak=izin?(p.jenis==='Setengah hari'?'Ditulis "IZIN setengah hari" di Sheets: potong ½ hari, uang kerajinan hangus.':'Tidak masuk dihitung: potong per hari, uang kerajinan hangus.'):'';
+      return '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row"><b class="sp" style="font-size:16px">'+esc(p.nama)+'</b><span class="badge '+(izin?'late':'info')+'">'+(izin?'Izin '+esc(p.jenis.toLowerCase()):'Koreksi absen '+esc(p.jenis.toLowerCase()))+'</span></div>'
+      +'<div class="row" style="align-items:flex-start">'+(p.foto?'<a href="'+esc(p.foto)+'" target="_blank" class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#3F3F46;text-decoration:none">Lihat foto</a>':'')+'<div style="font-size:14px;display:flex;flex-direction:column;gap:4px"><div>'+esc(tgl)+(p.jam?' · minta jam <b>'+esc(p.jam)+'</b>':'')+'</div><div class="muted">"'+esc(p.alasan)+'"</div>'+(p.jarak!==''&&p.jarak!=null?'<div style="font-size:13px;font-weight:600;color:'+(+p.jarak<=150?'#0F6E32':'#9F0015')+'">Lokasi saat kirim: '+fmtJarak(+p.jarak)+' dari gudang</div>':'')+'<div class="muted">Dikirim '+esc(p.dibuat)+'</div></div></div>'
+      +(dampak?'<div class="pill mut" style="font-weight:500;font-size:13px">'+dampak+'</div>':'')
+      +'<div class="'+(izin?'grid2':'grid3')+'"><button class="btn sec" style="height:46px;font-size:14px;color:#1A1A1A;border-color:#D4D4D8" onclick="putus(\''+p.id+'\',false)">Tolak</button>'+(izin?'':'<button class="btn sec" style="height:46px;font-size:14px;color:#1A1A1A;border-color:#D4D4D8" onclick="putus(\''+p.id+'\',true,true,\''+esc(p.jam)+'\')">Ubah jam</button>')+'<button class="btn grn" style="height:46px;font-size:14px" onclick="putus(\''+p.id+'\',true)">Setujui</button></div></div>'}).join(''):'<div class="card muted">Tidak ada pengajuan.</div>';
+  }).catch(function(e){toast(e.message)});
+}
+function putus(id,ok,ubah,jam){
+  var jb=null;if(ubah){jb=prompt('Jam yang disetujui (HH:MM):',jam||'');if(!jb)return}
+  loading(true,'Menyimpan…');api('apiPengajuanDecide',S.token,id,ok,jb).then(function(){loading(false);toast(ok?'Disetujui & masuk ke Sheets':'Ditolak');loadPeng()}).catch(function(e){loading(false);toast(e.message)});
+}
+function loadMPP(){
+  api('apiPPCashList',S.token,31).then(function(l){
+    var tot=0,sel=0;l.forEach(function(x){tot+=x.total;if(x.selisih!=null)sel+=x.selisih});
+    $('mp-tot').textContent=rp(tot);$('mp-sel').textContent=rp(sel);$('mp-sel').style.color=sel<0?'#9F0015':sel>0?'#9A4A00':'#0F6E32';
+    $('mp-list').innerHTML=l.length?l.map(function(x){var k=x.status==='COCOK'?'ok':x.status==='MENUNGGU TAGIHAN'?'mut':'bad';return '<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="row"><b class="sp">'+esc(x.tgl)+'</b><span class="badge '+k+'">'+esc(x.status)+'</span></div><div class="muted">Transfer '+rp(x.transfer)+' + Cash '+rp(x.cash)+' = <b style="color:#1A1A1A">'+rp(x.total)+'</b></div><div class="muted">Tagihan '+(x.tagihan!=null?rp(x.tagihan):'belum diisi Selviana')+(x.selisih!=null?' · selisih <b style="color:'+(x.selisih===0?'#0F6E32':'#9F0015')+'">'+rp(x.selisih)+'</b>':'')+'</div></div>'}).join(''):'<div class="muted">Belum ada data PP Cash.</div>';
+  }).catch(function(e){toast(e.message)});
+}
+function initManual(){
+  if(!$('mm-tgl').value)$('mm-tgl').value=ymd();
+  if(!$('mm-nama').options.length)api('apiStaffNames',S.token).then(function(l){$('mm-nama').innerHTML=l.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')});
+}
+function simpanManual(){
+  loading(true,'Menyimpan…');api('apiManualAbsen',S.token,$('mm-nama').value,$('mm-tgl').value,$('mm-in').value,$('mm-out').value,$('mm-ket').value)
+  .then(function(){loading(false);toast('Tersimpan ke Sheets');$('mm-in').value='';$('mm-out').value='';$('mm-ket').value=''}).catch(function(e){loading(false);toast(e.message)});
+}
+
+chipGroup('iz-jenis','izJenis');chipGroup('kr-jenis','krJenis');
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+boot();
+</script>
+</body>
+</html>
