@@ -1,11 +1,11 @@
 {
- "name": "Absensi J&T Tubagus Angke",
- "short_name": "Absensi",
+ "name": "J&T TUBAGUS ANGKE",
+ "short_name": "J&T TUBAGUS ANGKE",
  "start_url": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#F6F6F7",
- "theme_color": "#C8001A",
+ "theme_color": "#E3000F",
  "icons": [
   {
    "src": "icon-192.png",
