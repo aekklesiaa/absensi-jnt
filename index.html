@@ -293,8 +293,8 @@ function renderNav(cur){
 function initLogin(){
   go('login',true);
   api('apiNames').then(function(list){
-    $('names').innerHTML=list.map(function(a){return '<button class="chip" data-n="'+esc(a.nama)+'" data-p="'+a.peran+'">'+esc(a.nama)+'</button>'}).join('');
-    $('names').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){$('names').querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S.nama=b.dataset.n;S.pinLen=b.dataset.p==='MASTER'?6:4;S.pin='';drawDots()}});
+    $('names').innerHTML=list.map(function(a){return '<button class="chip" data-n="'+esc(a.nama)+'" data-p="'+a.peran+'" data-l="'+(a.len||'')+'">'+esc(a.nama)+'</button>'}).join('');
+    $('names').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){$('names').querySelectorAll('.chip').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S.nama=b.dataset.n;S.pinLen=+b.dataset.l||(b.dataset.p==='MASTER'?6:4);S.pin='';drawDots()}});
   }).catch(function(e){toast(e.message)});
   var k=['1','2','3','4','5','6','7','8','9','','0','⌫'];
   $('keys').innerHTML=k.map(function(x){return x===''?'<div></div>':'<button class="key" data-k="'+x+'" aria-label="'+(x==='⌫'?'Hapus':x)+'">'+x+'</button>'}).join('');
