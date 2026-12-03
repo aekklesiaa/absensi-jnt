@@ -193,10 +193,23 @@ textarea.in{height:96px;padding:12px 14px;resize:none}
   <div class="pad" style="padding-top:16px">
     <button class="btn" id="mh-pend" style="display:none;text-align:left;padding:0 16px" onclick="go('m-peng')"></button>
     <div class="card" style="padding:6px 14px" id="mh-staff"></div>
+    <button class="btn sec" onclick="go('m-riw')">Lihat riwayat absen semua karyawan</button>
     <div class="card" style="display:flex;flex-direction:column;gap:8px" id="mh-paket"></div>
     <button class="card" style="border:none;text-align:left;display:flex;align-items:center;gap:10px" onclick="go('m-pp')" id="mh-pp"></button>
     <div class="grid2"><button class="btn sec" onclick="go('m-manual')">Absen manual</button><a class="btn blk" id="mh-sheet" target="_blank" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Buka Sheets gaji</a></div>
     <a class="lnk" id="mh-data" target="_blank" style="text-align:center">Buka data app (akun, log, PP Cash)</a>
+  </div>
+</section>
+
+<!-- MASTER RIWAYAT -->
+<section class="scr" id="s-m-riw">
+  <div class="hdr"><div><p class="h1">Riwayat Absen</p><div class="sub">Semua karyawan per tanggal</div></div></div>
+  <div class="pad">
+    <div class="row" style="gap:8px"><button class="av" style="background:#fff;color:#1A1A1A;flex-shrink:0" onclick="mrGeser(-1)" aria-label="Hari sebelumnya">‹</button><input type="date" class="in sp" id="mr-tgl" style="text-align:center;font-weight:700" onchange="loadMRiw()"><button class="av" style="background:#fff;color:#1A1A1A;flex-shrink:0" id="mr-next" onclick="mrGeser(1)" aria-label="Hari berikutnya">›</button></div>
+    <div style="font-size:17px;font-weight:800;text-align:center" id="mr-label"></div>
+    <div class="grid3" id="mr-stat"></div>
+    <div class="card" style="padding:6px 14px" id="mr-list"><div class="muted" style="padding:10px 0">Memuat…</div></div>
+    <div class="muted" style="text-align:center">Tap nama untuk lihat foto selfie hari itu.</div>
   </div>
 </section>
 
@@ -282,14 +295,14 @@ function go(name,noPush){
   document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on')});
   $('s-'+name).classList.add('on');window.scrollTo(0,0);
   renderNav(name);
-  var f={home:loadHome,riwayat:loadRiwayat,izin:loadIzin,koreksi:initKoreksi,pp:loadPP,'m-home':loadMaster,'m-paket':loadPaket,'m-peng':loadPeng,'m-pp':loadMPP,'m-manual':initManual}[name];
+  var f={home:loadHome,riwayat:loadRiwayat,izin:loadIzin,koreksi:initKoreksi,pp:loadPP,'m-home':loadMaster,'m-riw':loadMRiw,'m-paket':loadPaket,'m-peng':loadPeng,'m-pp':loadMPP,'m-manual':initManual}[name];
   if(f)f();
 }
 function back(){var p=S.stack.pop();go(p||(S.peran==='MASTER'?'m-home':'home'),true)}
 function renderNav(cur){
   var n=$('nav');
   if(cur==='login'||cur==='sukses'){n.style.display='none';return}
-  var items=S.peran==='MASTER'?[['m-home','Hari ini','home'],['m-paket','Paket','box'],['m-peng','Persetujuan','ok'],['m-pp','PP Cash','pp']]
+  var items=S.peran==='MASTER'?[['m-home','Hari ini','home'],['m-riw','Riwayat','riw'],['m-paket','Paket','box'],['m-peng','Persetujuan','ok'],['m-pp','PP Cash','pp']]
     :[['home','Absen','absen']].concat(S.peran==='ADMIN'?[['pp','PP Cash','pp']]:[]).concat([['riwayat','Riwayat','riw'],['izin','Izin','izin']]);
   n.innerHTML=items.map(function(i){return '<button class="'+(i[0]===cur?'on':'')+'" onclick="S.stack=[];go(\''+i[0]+'\',true)">'+svg(IC[i[2]])+i[1]+'</button>'}).join('');
   n.style.display='flex';
@@ -486,11 +499,28 @@ function loadMaster(){
     $('mh-sheet').href=m.gajiUrl;$('mh-data').href=m.dataUrl;
   }).catch(function(e){toast(e.message)});
 }
-function lihatFoto(nama){
-  var o=$('foto-ov');o.style.display='flex';$('foto-judul').textContent='Foto absen · '+nama;$('foto-isi').innerHTML='<div class="muted" style="padding:30px 0;text-align:center">Memuat foto…</div>';
-  api('apiFoto',S.token,nama).then(function(l){
-    $('foto-isi').innerHTML=l.length?l.map(function(f){return '<div style="display:flex;flex-direction:column;gap:6px"><img src="'+f.src+'" alt="Selfie" style="width:100%;border-radius:14px;background:#F1F1F3"><div style="font-weight:700">'+esc(f.jenis)+' · '+esc(f.jam)+(f.jarak!==''&&f.jarak!=null?' <span class="muted" style="font-weight:500">· '+fmtJarak(+f.jarak)+' dari gudang</span>':'')+'</div></div>'}).join(''):'<div class="muted" style="padding:30px 0;text-align:center">Belum ada foto absen hari ini</div>';
+function lihatFoto(nama,tgl,label){
+  var o=$('foto-ov');o.style.display='flex';$('foto-judul').textContent='Foto absen · '+nama+(label?' · '+label:'');$('foto-isi').innerHTML='<div class="muted" style="padding:30px 0;text-align:center">Memuat foto…</div>';
+  api('apiFoto',S.token,nama,tgl||null).then(function(l){
+    $('foto-isi').innerHTML=l.length?l.map(function(f){return '<div style="display:flex;flex-direction:column;gap:6px"><img src="'+f.src+'" alt="Selfie" style="width:100%;border-radius:14px;background:#F1F1F3"><div style="font-weight:700">'+esc(f.jenis)+' · '+esc(f.jam)+(f.jarak!==''&&f.jarak!=null?' <span class="muted" style="font-weight:500">· '+fmtJarak(+f.jarak)+' dari gudang</span>':'')+'</div></div>'}).join(''):'<div class="muted" style="padding:30px 0;text-align:center">'+(tgl?'Tidak ada foto absen di tanggal ini':'Belum ada foto absen hari ini')+'</div>';
   }).catch(function(e){$('foto-isi').innerHTML='<div class="muted" style="padding:30px 0;text-align:center">'+esc(e.message)+'</div>'});
+}
+function mrGeser(n){var el=$('mr-tgl'),v=el.value||ymd(),p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n),y=ymd(d);if(el.max&&y>el.max)return;if(el.min&&y<el.min){toast('Data app mulai 1 Des 2026');return}el.value=y;loadMRiw()}
+function loadMRiw(){
+  var el=$('mr-tgl');if(!el.value)el.value=ymd();el.max=ymd();
+  var tgl=el.value;$('mr-list').innerHTML='<div class="muted" style="padding:10px 0">Memuat\u2026</div>';
+  api('apiMasterHari',S.token,tgl).then(function(r){
+    if(el.value!==tgl)return;
+    el.min=r.mulai;el.max=r.maks;$('mr-next').disabled=r.ymd>=r.maks;$('mr-next').style.opacity=r.ymd>=r.maks?.35:1;
+    var c=r.count;$('mr-label').textContent=(r.hariIni?'Hari ini, ':'')+r.tanggal;
+    function st(v,l,col){return '<div class="stat"><b style="color:'+col+'">'+v+'</b><span class="muted">'+l+'</span></div>'}
+    $('mr-stat').innerHTML=st(c.hadir+'/'+c.total,'Hadir','#1A1A1A')+st(c.telat,'Telat',c.telat?'#B45309':'#1A1A1A')+st(c.izin,'Izin',c.izin?'#3730A3':'#1A1A1A')
+      +st(c.belumMasuk,r.hariIni?'Belum masuk':'Tidak absen',c.belumMasuk?'#9F0015':'#1A1A1A')+st(c.belumPulang,r.hariIni?'Belum pulang':'Tak absen pulang',c.belumPulang&&!r.hariIni?'#9F0015':'#1A1A1A')+st(c.tepat,'Tepat waktu',c.tepat?'#0F6E32':'#1A1A1A');
+    $('mr-list').innerHTML=r.staff.map(function(s,i){
+      var jam=s.masuk?'Masuk <b style="color:#1A1A1A">'+esc(s.masuk)+'</b> \u00b7 Pulang <b style="color:#1A1A1A">'+(s.pulang?esc(s.pulang):'\u2013')+'</b>':'Jadwal masuk '+esc(s.jamMasuk||'-');
+      var tags=s.tags.map(function(t){return '<span class="badge '+t[1]+'">'+esc(t[0])+'</span>'}).join('');
+      return '<div class="row" onclick="lihatFoto(\''+esc(s.nama).replace(/'/g,'')+'\',\''+r.tglFoto+'\',\''+esc(r.tanggal)+'\')" style="cursor:pointer;align-items:flex-start;padding:12px 0;'+(i<r.staff.length-1?'border-bottom:1px solid #F1F1F3':'')+'"><div class="av" style="width:36px;height:36px;background:#F1F1F3;color:#1A1A1A;font-size:14px;flex-shrink:0">'+esc(s.nama.charAt(0))+'</div><div class="sp" style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-weight:700">'+esc(s.nama)+' <span class="muted" style="font-weight:500">\u00b7 '+esc(s.jabatan)+'</span></div><div class="muted">'+jam+'</div>'+(s.ket?'<div class="muted" style="font-size:12px">'+esc(s.ket)+'</div>':'')+'<div style="display:flex;flex-wrap:wrap;gap:6px">'+tags+'</div></div></div>'}).join('')||'<div class="muted" style="padding:10px 0">Belum ada karyawan.</div>';
+  }).catch(function(e){if(el.value!==tgl)return;$('mr-list').innerHTML='<div class="muted" style="padding:10px 0">'+esc(e.message)+'</div>';$('mr-stat').innerHTML='';$('mr-label').textContent=''});
 }
 function tutupFoto(){$('foto-ov').style.display='none'}
 function loadPaket(){
